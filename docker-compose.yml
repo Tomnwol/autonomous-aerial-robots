@@ -1,0 +1,36 @@
+# Same file on Fedora and Ubuntu.
+# Graphical apps use the host XWayland/X11 socket. SELinux labeling is
+# disabled because relabeling /tmp/.X11-unix breaks the host session;
+# on Ubuntu this option does nothing.
+
+name: aar
+
+services:
+  crazyswarm:
+    build:
+      context: ./docker
+      args:
+        ROS_DISTRO: jazzy
+        CRAZYSWARM_REF: "1.0.7"
+        FIRMWARE_REF: "2025.02"
+    image: aar-crazyswarm:jazzy
+    network_mode: host
+    ipc: host
+    init: true
+    stdin_open: true
+    tty: true
+    security_opt:
+      - label=disable
+    working_dir: /ws
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      XAUTHORITY: /tmp/.Xauthority
+      QT_QPA_PLATFORM: xcb
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-0}
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY_FILE:?set XAUTHORITY_FILE}:/tmp/.Xauthority:ro
+      - ./:/ws

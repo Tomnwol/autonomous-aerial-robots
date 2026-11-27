@@ -1,0 +1,17 @@
+Connect to the container:
+
+xhost +SI:localuser:root
+export XAUTHORITY_FILE="${XAUTHORITY:-$HOME/.Xauthority}"
+docker compose run --rm --name aar-crazyswarm -v /dev/dri:/dev/dri -v /dev/bus/usb:/dev/bus/usb crazyswarm
+
+Launch simulation basic example (leave this shell open):
+
+ros2 launch crazyflie launch.py backend:=sim rviz:=True teleop:=false
+
+In a second terminal, attach to the same container:
+
+docker exec -it aar-crazyswarm bash
+
+Then takeoff / hover / land:
+
+ros2 run crazyflie_examples hello_world --ros-args -p use_sim_time:=true
