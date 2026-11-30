@@ -52,30 +52,35 @@ Prévoir environ 15 Go de libre pour le premier build.
 Le script installe Docker s'il manque, construit l'image, puis vérifie que `cffirmware`, `crazyflie_sim` et `crazyflie_examples` sont là.
 
 Si tout est ok, fermer et rouvrir sa session (ou redémarrer PC), et vérifier que `docker` apparait quand vous tapez la commande
+
 ```bash
 groups
 ```
 
 ### Lancement du simulateur
 
-Connexion au conteneur :
+Depuis la racine du dépôt (là où se trouve `docker-compose.yml`) :
 
 ```bash
+cd <PATH_OF_THE_PROJECT>/AutonomousAerialRobots/
 xhost +SI:localuser:root
 export XAUTHORITY_FILE="${XAUTHORITY:-$HOME/.Xauthority}"
 docker compose run --rm --name aar-crazyswarm -v /dev/dri:/dev/dri -v /dev/bus/usb:/dev/bus/usb crazyswarm
 ```
 
-Le dépôt est monté sur `/ws`. Dans ce shell, le simulateur et RViz :
+Le dépôt est monté sur `/ws`. 
+
+Dans ce **premier terminal**, on lance le simulateur et RViz :
 
 ```bash
 ros2 launch crazyflie launch.py backend:=sim rviz:=True teleop:=false
 ```
-Cette première commande doit lancer le simulateur, et le drone doit être visible et immobile, au centre de l'écran.
 
-Ensuite, il faut un deuxième terminal pour dire au drone quoi faire, on se connecte au container et puis pour tester, on peut tester l'exemple de base `hello_world`
+Le drone apparaît immobile au centre de l'écran. 
+
+Dans un **deuxième terminal**, lancer le vol de test `ros2_ws/src/vol_test.py` : décollage à 1 m, retour au-dessus de l'origine, translation jusqu'à `x = 0.5`, puis atterrissage.
 
 ```bash
 docker exec -it aar-crazyswarm bash
-ros2 run crazyflie_examples hello_world --ros-args -p use_sim_time:=true
+python3 /ws/ros2_ws/src/vol_test.py
 ```
