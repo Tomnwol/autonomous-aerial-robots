@@ -22,6 +22,7 @@ TAKEOFF_HEIGHT = 1.0
 TAKEOFF_DURATION = 2.5
 HOVER_DURATION = 2.0
 SEGMENT_DURATION = 1.5
+SEGMENT_DISTANCE = 0.3
 LAND_HEIGHT = 0.04
 LAND_DURATION = 2.5
 
@@ -30,14 +31,31 @@ def main():
     swarm = Crazyswarm()
     timeHelper = swarm.timeHelper
     cf = swarm.allcfs.crazyflies[0]
-
+    # Takeoff
     cf.takeoff(targetHeight=TAKEOFF_HEIGHT, duration=TAKEOFF_DURATION)
     timeHelper.sleep(TAKEOFF_DURATION + HOVER_DURATION)
-
+    
+    # Go to center
     cf.goTo(np.array([0.0, 0.0, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
     timeHelper.sleep(SEGMENT_DURATION)
 
-    cf.goTo(np.array([0.5, 0.0, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
+    ## Draw a square
+    # Go to a corner
+    cf.goTo(np.array([SEGMENT_DISTANCE, SEGMENT_DISTANCE, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
+    timeHelper.sleep(SEGMENT_DURATION)
+
+    # Go to the another corner
+    cf.goTo(np.array([SEGMENT_DISTANCE, -SEGMENT_DISTANCE, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
+    timeHelper.sleep(SEGMENT_DURATION)
+
+    cf.goTo(np.array([-SEGMENT_DISTANCE, -SEGMENT_DISTANCE, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
+    timeHelper.sleep(SEGMENT_DURATION)
+
+    cf.goTo(np.array([-SEGMENT_DISTANCE, SEGMENT_DISTANCE, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
+    timeHelper.sleep(SEGMENT_DURATION)
+
+    # Return to center, then land
+    cf.goTo(np.array([0.0, 0.0, TAKEOFF_HEIGHT]), 0.0, SEGMENT_DURATION)
     timeHelper.sleep(SEGMENT_DURATION)
 
     cf.land(targetHeight=LAND_HEIGHT, duration=LAND_DURATION)

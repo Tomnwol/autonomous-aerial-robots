@@ -12,6 +12,6 @@ In a second terminal, attach to the same container:
 
 docker exec -it aar-crazyswarm bash
 
-Then takeoff / hover / land:
+Then the flight script (takeoff, path, land):
 
-ros2 run crazyflie_examples hello_world --ros-args -p use_sim_time:=true
+python3 /ws/ros2_ws/src/vol_test.py
