@@ -46,7 +46,7 @@ L'image Docker contient ROS 2 Jazzy, Crazyswarm 2 (tag 1.0.7) et les bindings Py
 Prévoir environ 15 Go de libre pour le premier build.
 
 ```bash
-./scripts/install-docker.sh
+./docker/install-docker.sh
 ```
 
 Le script installe Docker s'il manque, construit l'image, puis vérifie que `cffirmware`, `crazyflie_sim` et `crazyflie_examples` sont là.

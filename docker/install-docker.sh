@@ -58,7 +58,7 @@ fi
 
 if ! docker info >/dev/null 2>&1; then
     echo "Le démon Docker ne répond pas pour ${TARGET_USER}." >&2
-    echo "Si le groupe docker vient d'être ajouté, ferme la session, reconnecte-toi, puis relance ./scripts/install-docker.sh." >&2
+    echo "Si le groupe docker vient d'être ajouté, ferme la session, reconnecte-toi, puis relance ./docker/install-docker.sh." >&2
     exit 1
 fi
 
