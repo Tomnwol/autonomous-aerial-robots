@@ -37,7 +37,7 @@ Drone Crazyflie 2.X
 
 Phase de simulation puis plus tard tests en physique
 
-## Setup simulateur
+## Setup
 
 ### Installation (à faire une fois)
 
@@ -57,30 +57,28 @@ Si tout est ok, fermer et rouvrir sa session (ou redémarrer PC), et vérifier q
 groups
 ```
 
-### Lancement du simulateur
+### Lancement
 
-Depuis la racine du dépôt (là où se trouve `docker-compose.yml`) :
+Depuis la racine du dépôt (là où se trouve `docker-compose.yml`). Les mêmes commandes servent en simulation et en vol réel. Deux mots changent : `backend` dans le premier terminal, et `-m` dans le second.
 
 ```bash
 cd <PATH_OF_THE_PROJECT>/AutonomousAerialRobots/
 xhost +SI:localuser:root
 export XAUTHORITY_FILE="${XAUTHORITY:-$HOME/.Xauthority}"
-docker compose run --rm --name aar-crazyswarm -v /dev/dri:/dev/dri -v /dev/bus/usb:/dev/bus/usb crazyswarm
+docker compose run --rm --name aar-crazyswarm crazyswarm
 ```
 
-Le dépôt est monté sur `/ws`. 
+Le dépôt est monté sur `/ws`. Le conteneur est privilégié dans `docker-compose.yml`, ce qui laisse la Crazyradio visible. Sans radio branchée, la simulation utilise la même commande.
 
-Dans ce **premier terminal**, on lance le simulateur et RViz :
+Dans ce **premier terminal**, `backend:=sim` lance le simulateur. Pour le vrai drone, la même ligne avec `backend:=cflib`. Le Flow Deck est monté, le drone est allumé, et `uri` dans `config/crazyflies.yaml` est son adresse. On attend que le serveur affiche `aar_drone` avant de continuer.
 
 ```bash
-ros2 launch crazyflie launch.py backend:=sim rviz:=True teleop:=false
+ros2 launch crazyflie launch.py backend:=sim mocap:=false rviz:=True teleop:=false crazyflies_yaml_file:=/ws/config/crazyflies.yaml
 ```
 
-Le drone apparaît immobile au centre de l'écran. 
-
-Dans un **deuxième terminal**, lancer le vol de test `flight/vol_test.py` : décollage à 1 m, retour au-dessus de l'origine, translation jusqu'à `x = 0.5`, puis atterrissage.
+Dans un **deuxième terminal**, `-n` est le trajet (`basic` ou `square`) et `-m` vaut `sim` ou `real`. Les deux vont ensemble : `sim` avec `backend:=sim`, `real` avec `backend:=cflib`.
 
 ```bash
 docker exec -it aar-crazyswarm bash
-python3 /ws/flight/vol_test.py
+python3 /ws/flight/flight.py -n basic -m sim
 ```

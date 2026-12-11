@@ -17,6 +17,7 @@ services:
     network_mode: host
     ipc: host
     init: true
+    privileged: true
     stdin_open: true
     tty: true
     security_opt:
@@ -34,3 +35,5 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ${XAUTHORITY_FILE:?set XAUTHORITY_FILE}:/tmp/.Xauthority:ro
       - ./:/ws
+      - /dev/dri:/dev/dri
+      - /dev/bus/usb:/dev/bus/usb

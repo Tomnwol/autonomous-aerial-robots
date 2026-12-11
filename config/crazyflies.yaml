@@ -1,0 +1,43 @@
+# Drone du projet, lu par la simulation et par le vol réel.
+# uri est l'adresse Crazyradio. L'adresse d'usine est souvent celle ci-dessous.
+# Le Flow Deck n'a pas de position absolue : pas de capture de mouvement,
+# estimateur de Kalman, contrôleur PID.
+
+fileversion: 3
+
+robots:
+  aar_drone:
+    enabled: true
+    uri: radio://0/80/2M/E7E7E7E7E7
+    initial_position: [0.0, 0.0, 0.0]
+    type: cf21
+
+robot_types:
+  cf21:
+    motion_capture:
+      tracking: "vendor"
+      marker: default_single_marker
+      dynamics: default
+    big_quad: false
+    battery:
+      voltage_warning: 3.8
+      voltage_critical: 3.7
+
+all:
+  firmware_logging:
+    enabled: true
+    default_topics:
+      pose:
+        frequency: 10
+      status:
+        frequency: 1
+  firmware_params:
+    commander:
+      enHighLevel: 1
+    stabilizer:
+      estimator: 2  # Kalman filter
+      controller: 1 # PID controller
+  reference_frame: "world"
+  broadcasts:
+    num_repeats: 15
+    delay_between_repeats_ms: 1
