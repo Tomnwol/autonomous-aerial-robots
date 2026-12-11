@@ -14,4 +14,4 @@ docker exec -it aar-crazyswarm bash
 
 Then the flight script (takeoff, path, land):
 
-python3 /ws/ros2_ws/src/vol_test.py
+python3 /ws/flight/vol_test.py

@@ -12,9 +12,4 @@ source "/opt/ros/${ROS_DISTRO}/setup.bash"
 source /opt/crazyswarm_ws/install/setup.bash
 export PYTHONPATH="/opt/crazyflie-firmware/build:${PYTHONPATH:-}"
 
-if [[ -f /ws/ros2_ws/install/setup.bash ]]; then
-    # shellcheck disable=SC1091
-    source /ws/ros2_ws/install/setup.bash
-fi
-
 exec "$@"

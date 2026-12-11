@@ -13,7 +13,7 @@ Git du projet Autonomous Aerial Robots
 L'objectif de ce projet est d'utiliser un drone Crazyflie 2.X pour faire les tâches suivante.
 
 1. Décoller et se stabilliser
-2. Avancer en suivant un trajet prédéfini en forme de cercle
+2. Avancer en suivant un trajet prédéfini en forme de cercle/ou carré
 3. Utiliser un AI-Deck pour repérer une marque au sol.
 4. Le drone doit alors réussir à se poser sur la marque
 
@@ -78,9 +78,9 @@ ros2 launch crazyflie launch.py backend:=sim rviz:=True teleop:=false
 
 Le drone apparaît immobile au centre de l'écran. 
 
-Dans un **deuxième terminal**, lancer le vol de test `ros2_ws/src/vol_test.py` : décollage à 1 m, retour au-dessus de l'origine, translation jusqu'à `x = 0.5`, puis atterrissage.
+Dans un **deuxième terminal**, lancer le vol de test `flight/vol_test.py` : décollage à 1 m, retour au-dessus de l'origine, translation jusqu'à `x = 0.5`, puis atterrissage.
 
 ```bash
 docker exec -it aar-crazyswarm bash
-python3 /ws/ros2_ws/src/vol_test.py
+python3 /ws/flight/vol_test.py
 ```

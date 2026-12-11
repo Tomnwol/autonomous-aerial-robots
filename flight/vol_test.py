@@ -4,7 +4,7 @@ Le simulateur doit déjà tourner dans un autre shell du conteneur :
   ros2 launch crazyflie launch.py backend:=sim rviz:=True teleop:=false
 
 Puis, depuis un second shell (docker exec) :
-  python3 /ws/ros2_ws/src/vol_test.py
+  python3 /ws/flight/vol_test.py
 """
 
 import math
