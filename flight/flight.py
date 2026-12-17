@@ -16,7 +16,7 @@ from path import square
 
 args = parse()
 
-TAKEOFF_HEIGHT = 0.3
+TAKEOFF_HEIGHT = 0.8
 TAKEOFF_DURATION = 2.5
 SEGMENT_DURATION = 1.5
 SEGMENT_DISTANCE = 0.3
@@ -44,6 +44,9 @@ def main(name):
         cf.goTo(point3D, 0.0, SEGMENT_DURATION)
         timeHelper.sleep(SEGMENT_DURATION)
     
+
+    timeHelper.sleep(2)
+
     cf.land(targetHeight=LAND_HEIGHT, duration=LAND_DURATION)
     timeHelper.sleep(LAND_DURATION)
 
